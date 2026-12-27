@@ -24,3 +24,10 @@ tmp/
 
 # Source material that is not part of the site
 PNG'er/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

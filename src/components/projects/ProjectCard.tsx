@@ -12,13 +12,13 @@ export function tagTone(tag: string) {
   if (["JavaScript", "Vite", "Maven"].includes(tag)) return "js";
   if (["HTML"].includes(tag)) return "html";
   if (["CSS"].includes(tag)) return "css";
-  if (["PostgreSQL"].includes(tag)) return "postgres";
+  if (["PostgreSQL", "SQLite"].includes(tag)) return "postgres";
   if (["Java", "Spring Boot", "JPA"].includes(tag)) return "java";
-  if (["JUnit", "Testcontainers"].includes(tag)) return "test";
-  if (["TCP/UDP"].includes(tag)) return "network";
+  if (["JUnit", "Testcontainers", "NUnit", "xUnit"].includes(tag)) return "test";
+  if (["TCP/UDP", "gRPC", "RabbitMQ"].includes(tag)) return "network";
   if (["TypeScript", "SQL"].includes(tag)) return "amber";
   if (["Node.js", "API"].includes(tag)) return "green";
-  if (["JavaFX", "FXML", "NoSQL"].includes(tag)) return "violet";
+  if (["JavaFX", "FXML", "NoSQL", "C#", ".NET", "Blazor", "EF Core"].includes(tag)) return "violet";
   return "blue";
 }
 

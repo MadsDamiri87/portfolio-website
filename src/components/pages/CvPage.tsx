@@ -143,6 +143,17 @@ const behavioralProfile = [
     detail: "Praice's guide to the report",
     href: "/praice/4-behavioral-profile-guide.pdf",
   },
+  {
+    label: "TT38 Talent Test",
+    detail: "My top nine talents - in Danish",
+    href: "/praice/5-tt38-talent-test.pdf",
+  },
+  // Den eneste i listen der ikke er en fil - den peger paa den levende profil.
+  {
+    label: "My Personality Type",
+    detail: "ENTJ-A on 16Personalities",
+    href: "https://www.16personalities.com/profiles/entj-a/m/mpfu932xj",
+  },
 ];
 
 function hashRequestsCv() {

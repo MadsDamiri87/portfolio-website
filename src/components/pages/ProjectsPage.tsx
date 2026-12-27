@@ -68,6 +68,19 @@ export function ProjectsPage() {
   );
 
   const totalTechnologies = technologies.length - 1;
+  const semestersWithProjects = semesterGroups.filter(({ items }) => items.length > 0).length;
+  const mostUsedTechnologies = useMemo(() => {
+    const usage = new Map<string, number>();
+
+    projects.forEach((project) => {
+      project.tags.forEach((tag) => usage.set(tag, (usage.get(tag) ?? 0) + 1));
+    });
+
+    return [...usage]
+      .sort(([techA, countA], [techB, countB]) => countB - countA || techA.localeCompare(techB))
+      .slice(0, 8)
+      .map(([tech]) => tech);
+  }, []);
 
   const clearTechFilter = () => {
     setSelectedTech("All");
@@ -263,8 +276,8 @@ export function ProjectsPage() {
               </div>
               <div className="overview-stat">
                 <span>
-                  <strong>100%</strong>
-                  Built by me
+                  <strong>{semestersWithProjects}</strong>
+                  Semesters with projects
                 </span>
               </div>
               <div className="overview-stat">
@@ -277,14 +290,11 @@ export function ProjectsPage() {
             <div className="projects-overview__block">
               <h2>Most Used</h2>
               <div className="overview-tech-list">
-                {technologies
-                  .filter((tech) => tech !== "All")
-                  .slice(0, 8)
-                  .map((tech) => (
-                    <button key={tech} onClick={() => setSelectedTech(tech)} type="button">
-                      <TechPill tone={tagTone(tech)}>{tech}</TechPill>
-                    </button>
-                  ))}
+                {mostUsedTechnologies.map((tech) => (
+                  <button key={tech} onClick={() => setSelectedTech(tech)} type="button">
+                    <TechPill tone={tagTone(tech)}>{tech}</TechPill>
+                  </button>
+                ))}
               </div>
             </div>
           </aside>

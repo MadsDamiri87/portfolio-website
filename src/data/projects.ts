@@ -42,8 +42,388 @@ import stockTradingSell from "../assets/ProjectImages/StockTradingGame/8-SellSto
 import stockTradingBuySequence from "../assets/ProjectImages/StockTradingGame/documentation&Analysis/Buy Stock - SekvensDiagram.webp";
 import stockTradingClassDiagram from "../assets/ProjectImages/StockTradingGame/documentation&Analysis/Class Diagram - StockTradingGame.webp";
 import stockTradingStateMachine from "../assets/ProjectImages/StockTradingGame/documentation&Analysis/Statemachine Diagram0.webp";
+import forumHome from "../assets/ProjectImages/ForumApp/1-Home.webp";
+import forumPosts from "../assets/ProjectImages/ForumApp/2-Posts.webp";
+import forumPostDetails from "../assets/ProjectImages/ForumApp/3-PostDetails.webp";
+import forumForums from "../assets/ProjectImages/ForumApp/4-Forums.webp";
+import forumDomainModel from "../assets/ProjectImages/ForumApp/documentation&Analysis/Domain Model.webp";
+import kinHome from "../assets/ProjectImages/KIN/1-Home.webp";
+import kinEvents from "../assets/ProjectImages/KIN/2-Events.webp";
+import kinEventDetails from "../assets/ProjectImages/KIN/3-EventDetails.webp";
+import kinCreateEvent from "../assets/ProjectImages/KIN/4-CreateEvent.webp";
+import kinNotifications from "../assets/ProjectImages/KIN/5-Notifications.webp";
+import kinRegister from "../assets/ProjectImages/KIN/6-Register.webp";
+import kinContext from "../assets/ProjectImages/KIN/documentation&Analysis/C1 System Context.webp";
+import kinContainer from "../assets/ProjectImages/KIN/documentation&Analysis/C2 Container.webp";
+import kinDomainModel from "../assets/ProjectImages/KIN/documentation&Analysis/Domain Model.webp";
+import kinJoinEventOne from "../assets/ProjectImages/KIN/documentation&Analysis/SD Join Event 1.webp";
+import kinJoinEventTwo from "../assets/ProjectImages/KIN/documentation&Analysis/SD Join Event 2.webp";
+import slaughterHouseOverview from "../assets/ProjectImages/SlaughterHouse/1-Overview.webp";
+import slaughterHouseStationOne from "../assets/ProjectImages/SlaughterHouse/2-Station1.webp";
+import slaughterHouseStationTwo from "../assets/ProjectImages/SlaughterHouse/3-Station2.webp";
+import slaughterHouseStationThree from "../assets/ProjectImages/SlaughterHouse/4-Station3.webp";
+import slaughterHouseLogin from "../assets/ProjectImages/SlaughterHouse/5-Login.webp";
+import slaughterHouseContext from "../assets/ProjectImages/SlaughterHouse/documentation&Analysis/C1 System Context.webp";
+import slaughterHouseContainer from "../assets/ProjectImages/SlaughterHouse/documentation&Analysis/C2 Container.webp";
+import slaughterHouseComponent from "../assets/ProjectImages/SlaughterHouse/documentation&Analysis/C3 Traceability.webp";
+import slaughterHouseDomainModel from "../assets/ProjectImages/SlaughterHouse/documentation&Analysis/Domain Model.webp";
 
 export const projects: Project[] = [
+  {
+    title: "KIN",
+    slug: "KIN",
+    category: "Semester Project",
+    description: "Event platform for finding, creating and joining local activities, built as a distributed C# and Java system.",
+    tags: ["C#", ".NET", "Blazor", "EF Core", "Java", "Spring Boot", "gRPC", "PostgreSQL", "NUnit"],
+    accent: "violet",
+    image: kinHome,
+    screenshots: [kinHome, kinEvents, kinEventDetails, kinCreateEvent, kinNotifications, kinRegister],
+    detail: {
+      displayTitle: "KIN",
+      subtitle: "A distributed event platform that helps adults find something to do, and someone to do it with.",
+      githubUrl: "https://github.com/emilTejnRasmussen/TS-SEP3-A26-Projekt",
+      timeline: "Sep 2026 - Dec 2026",
+      duration: "Third semester",
+      role: "Product Owner & Full Stack Developer",
+      teamSize: "Group project (4)",
+      projectScope: [
+        {
+          title: "The problem behind KIN",
+          paragraphs: [
+            "KIN is a prototype aimed at adults between 25 and 50 who want to meet others but struggle to make calendars fit. The idea is a low-threshold way to create or find a concrete, local event and sign up for it. It is a tool for getting people to meet in person, not a social medium where the online interaction is the goal.",
+          ],
+        },
+        {
+          title: "A heterogeneous system",
+          paragraphs: [
+            "The third semester project had to combine different technologies in one distributed system. The Blazor web app calls a C# User Server over REST. The User Server owns users and login, and forwards event, participation and notification requests to a Java and Spring Boot Event Server over gRPC. Each server has its own PostgreSQL database.",
+          ],
+        },
+        {
+          title: "My part of the work",
+          paragraphs: [
+            "I was the group's Product Owner, with responsibility for mockups and acceptance criteria. In the code I worked mainly on user registration from UI to database, unique e-mail handling, shared error codes with Danish messages in the frontend, and notifications to participants when an event changes. I also wrote tests for those areas and worked on the domain model, class diagrams and sequence diagrams.",
+          ],
+        },
+        {
+          title: "Process",
+          paragraphs: [
+            "The project used Unified Process as the overall frame and Kanban during implementation, with a GitHub Projects board, work-in-progress limits, daily check-ins and weekly retrospectives. Work was done in feature branches and merged through pull requests.",
+          ],
+        },
+        {
+          title: "Known limitations",
+          paragraphs: [
+            "KIN is a prototype with test data. The gRPC connection between the two servers is not authenticated, users cannot edit their profile yet, and unread notifications are fetched by polling every five seconds. The group documented these limitations together with what a production version would need.",
+          ],
+        },
+      ],
+      about: [
+        "KIN lets users browse local events, create their own, sign up, join a waiting list when an event is full, and get notified when something changes.",
+        "The most interesting part was making two backends in two languages behave like one system. The proto files became the contract between them, and it quickly became clear how much a small change in that contract affects on both sides.",
+        "It also gave me experience with the less visible parts of a product: deciding what matters most, writing acceptance criteria, and keeping diagrams in line with the code as it changed.",
+      ],
+      technicalChoices: [
+        {
+          category: "Architecture & Structure",
+          title: "Two Backend Services",
+          description: "A C# User Server handles users and login, while a Java Event Server handles events, participation and notifications.",
+        },
+        {
+          category: "Architecture & Structure",
+          title: "gRPC Contracts",
+          description: "Shared proto files define the communication between the C# and Java servers.",
+        },
+        {
+          category: "Architecture & Structure",
+          title: "Blazor Interactive Server",
+          description: "The web app contains no business logic and reaches the system only through the User Server's REST API.",
+        },
+        {
+          category: "Data & Contracts",
+          title: "Database per Service",
+          description: "Each server owns its own PostgreSQL database, using EF Core in C# and JPA in Java.",
+        },
+        {
+          category: "Data & Contracts",
+          title: "Shared Error Codes",
+          description: "The backend returns stable codes, and the frontend translates them into Danish messages.",
+        },
+        {
+          category: "Domain Behavior",
+          title: "Safe Sign-up",
+          description: "A pessimistic lock on the event prevents two users from taking the last spot at the same time.",
+        },
+        {
+          category: "Domain Behavior",
+          title: "Waiting List",
+          description: "Full events place new participants on a waiting list and notify them when they get a spot.",
+        },
+        {
+          category: "Code Quality Principles",
+          title: "Automated Testing",
+          description: "NUnit, bUnit and JUnit cover services, API endpoints, UI components and concurrent sign-ups.",
+        },
+        {
+          category: "Code Quality Principles",
+          title: "JWT Authentication",
+          description: "Passwords are hashed, and the user's identity is always read from the token on the server.",
+        },
+      ],
+      documentation: [
+        {
+          title: "System Context",
+          description: "C4 level 1: who uses KIN and what they use it for.",
+          type: "Architecture",
+          image: kinContext,
+        },
+        {
+          title: "Container Diagram",
+          description: "C4 level 2: the web app, the two servers, their databases and the protocols between them.",
+          type: "Architecture",
+          image: kinContainer,
+        },
+        {
+          title: "Domain Model",
+          description: "Users, events, participation and notifications with the central business rules.",
+          type: "UML",
+          image: kinDomainModel,
+        },
+        {
+          title: "Join Event - Frontend and User Server",
+          description: "Sequence diagram of a sign-up from the web app to the gRPC call, including error paths.",
+          type: "UML",
+          image: kinJoinEventOne,
+        },
+        {
+          title: "Join Event - Event Server",
+          description: "The same sign-up inside the Event Server, including locking and the waiting list.",
+          type: "UML",
+          image: kinJoinEventTwo,
+        },
+      ],
+    },
+    status: "Featured",
+    type: "Distributed web app",
+    year: "2026",
+    source: "SEP3",
+    semester: 3,
+  },
+  {
+    title: "SlaughterHouse Traceability",
+    slug: "SlaughterHouse-Traceability",
+    category: "Distributed System",
+    description: "Traceability system where three independent stations send events through RabbitMQ to a central server.",
+    tags: ["Java", "Spring Boot", "JPA", "JavaFX", "RabbitMQ", "gRPC", "PostgreSQL", "JUnit"],
+    accent: "green",
+    image: slaughterHouseOverview,
+    screenshots: [
+      slaughterHouseOverview,
+      slaughterHouseStationOne,
+      slaughterHouseStationTwo,
+      slaughterHouseStationThree,
+      slaughterHouseLogin,
+    ],
+    detail: {
+      subtitle: "A distributed system that can trace a packed product back to the animals it may come from.",
+      githubUrl: "https://github.com/MadsDamiri87/DSY-Project-SlaughterHouse",
+      timeline: "Sep 2026 - Nov 2026",
+      duration: "Course project",
+      role: "Java Developer",
+      teamSize: "Solo project",
+      projectScope: [
+        {
+          title: "Built through the course",
+          paragraphs: [
+            "This project was built step by step in the Distributed Systems course. The case is a slaughterhouse with three stations: animals are registered, cut into parts and placed in trays, and finally packed as products. If something is wrong with an animal, it must be possible to find every product that may contain it.",
+          ],
+        },
+        {
+          title: "Stations that work on their own",
+          paragraphs: [
+            "Each station is its own Spring Boot service with its own H2 database. A station saves its data and an outbox event in the same transaction, and a publisher sends the events to RabbitMQ afterwards. This means a station can keep registering work even if the central server or the message broker is down.",
+          ],
+        },
+        {
+          title: "Three kinds of communication",
+          paragraphs: [
+            "The JavaFX client uses REST to talk to the stations, the stations use RabbitMQ to reach the central server, and traceability lookups use gRPC. Working with all three in one system made the difference between synchronous calls and asynchronous messaging very concrete.",
+          ],
+        },
+        {
+          title: "Known limitations",
+          paragraphs: [
+            "The project is educational rather than production-ready. Login only protects the user interface, the services themselves have no authentication, and old events are not deduplicated on the server. An empty outbox shows that RabbitMQ received the events, not that the server has stored them.",
+          ],
+        },
+      ],
+      about: [
+        "The system follows an item through the whole chain: animal, part, tray and product. A lookup can start from either end and shows which animals a product may come from, or which products an animal may have ended up in.",
+        "The main learning was designing for failure. Services go down and messages arrive late or in a different order than expected, so the central server can create placeholders until the missing information arrives.",
+      ],
+      technicalChoices: [
+        {
+          category: "Architecture & Structure",
+          title: "Independent Stations",
+          description: "Three Spring Boot services with separate databases can run without each other for basic registration.",
+        },
+        {
+          category: "Architecture & Structure",
+          title: "Transactional Outbox",
+          description: "Data and event are saved in one transaction, so an event is not lost if the broker is unavailable.",
+        },
+        {
+          category: "Architecture & Structure",
+          title: "RabbitMQ Messaging",
+          description: "Events are delivered asynchronously, and rejected messages can end in a dead-letter queue.",
+        },
+        {
+          category: "Data & Contracts",
+          title: "gRPC Traceability",
+          description: "A proto contract defines lookups from product to animal and from animal to product.",
+        },
+        {
+          category: "Data & Contracts",
+          title: "REST APIs",
+          description: "Each station exposes its own endpoints for registration and lookup.",
+        },
+        {
+          category: "Domain Behavior",
+          title: "Tray Rules",
+          description: "A tray holds one part type and has a maximum weight, and a placed part cannot be moved to another tray.",
+        },
+        {
+          category: "Code Quality Principles",
+          title: "Layered Testing",
+          description: "JUnit tests cover domain rules, controllers, persistence, the outbox and the gRPC service.",
+        },
+      ],
+      documentation: [
+        {
+          title: "System Context",
+          description: "C4 level 1: the stations, external parties and the recall flow around the system.",
+          type: "Architecture",
+          image: slaughterHouseContext,
+        },
+        {
+          title: "Container Diagram",
+          description: "C4 level 2: client, stations, message broker, central server and databases.",
+          type: "Architecture",
+          image: slaughterHouseContainer,
+        },
+        {
+          title: "Traceability Server",
+          description: "C4 level 3: components inside the central server.",
+          type: "Architecture",
+          image: slaughterHouseComponent,
+        },
+        {
+          title: "Domain Model",
+          description: "Animals, parts, trays and products, and how they are connected for tracing.",
+          type: "UML",
+          image: slaughterHouseDomainModel,
+        },
+      ],
+    },
+    status: "Featured",
+    type: "Distributed system",
+    year: "2026",
+    source: "DSY",
+    semester: 3,
+  },
+  {
+    title: "Forum App",
+    slug: "Forum-App",
+    category: "Fullstack Project",
+    description: "Reddit-inspired forum with posts, comments and sub-forums, built with Blazor and ASP.NET Core.",
+    tags: ["C#", ".NET", "Blazor", "EF Core", "SQLite", "xUnit"],
+    accent: "blue",
+    image: forumHome,
+    screenshots: [forumHome, forumPosts, forumPostDetails, forumForums],
+    detail: {
+      subtitle: "A full-stack .NET forum that grew from a console application to a web app with login and a database.",
+      githubUrl: "https://github.com/MadsDamiri87/DNP-Assignment-ForumAPP",
+      timeline: "Sep 2026 - Nov 2026",
+      duration: "Course project",
+      role: "Full Stack Developer",
+      teamSize: "Solo project",
+      projectScope: [
+        {
+          title: "One project, seven assignments",
+          paragraphs: [
+            "The forum was built through seven assignments in the .NET Programming course. It started with entities and in-memory repositories, then got a command line interface, file storage, a Web API, a Blazor frontend, authentication and finally a database with Entity Framework Core.",
+          ],
+        },
+        {
+          title: "Users, posts and permissions",
+          paragraphs: [
+            "Users can create an account, write posts, comment and create sub-forums. Authors manage their own content, administrators can manage everything, and the owner of a sub-forum can remove posts from it. The rules are checked on the server using the identity in the token.",
+          ],
+        },
+        {
+          title: "Known limitations",
+          paragraphs: [
+            "The project is made for learning and demonstration and is not hardened for public deployment. The API supports editing, but the web app does not have edit pages yet, and lists are not paginated.",
+          ],
+        },
+      ],
+      about: [
+        "The forum was my first larger C# project, and a good way to see how much of what I knew from Java and Spring Boot carries over to .NET.",
+        "Because the same application moved from lists to files to a database, I got to test my own architecture in practice. The repository interfaces helped, but moving to asynchronous EF Core queries also showed where the abstraction leaks.",
+        "One of the best lessons came from deleting users. A cascading delete would also have removed other people's comments, so users are now soft deleted and their content stays.",
+      ],
+      technicalChoices: [
+        {
+          category: "Architecture & Structure",
+          title: "Layered Architecture",
+          description: "Controllers, services and repositories are separated and connected through interfaces.",
+        },
+        {
+          category: "Architecture & Structure",
+          title: "Dependency Injection",
+          description: "Services and repositories are registered centrally and injected where they are needed.",
+        },
+        {
+          category: "Data & Contracts",
+          title: "Entity Framework Core",
+          description: "Data is stored in SQLite with migrations, foreign keys and navigation properties.",
+        },
+        {
+          category: "Data & Contracts",
+          title: "DTOs",
+          description: "The API and the Blazor client share contracts without exposing the entities.",
+        },
+        {
+          category: "Domain Behavior",
+          title: "Ownership Rules",
+          description: "JWT claims decide who can change or delete a post, comment or sub-forum.",
+        },
+        {
+          category: "Domain Behavior",
+          title: "Soft Delete",
+          description: "Deleted users can no longer log in, but their posts and comments are kept.",
+        },
+        {
+          category: "Code Quality Principles",
+          title: "Unit & Integration Tests",
+          description: "xUnit and Moq cover services, repositories, the command line interface and token validation.",
+        },
+      ],
+      documentation: [
+        {
+          title: "Domain Model",
+          description: "Users, posts, comments and sub-forums with their relationships.",
+          type: "UML",
+          image: forumDomainModel,
+        },
+      ],
+    },
+    status: "Featured",
+    type: "Web app",
+    year: "2026",
+    source: "DNP",
+    semester: 3,
+  },
   {
     title: "Learning Management System",
     slug: "LMS-Platform",
